@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CV — Balco Partners</title>
+  <meta name="description" content="CV — Balco Partners">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- PLACEHOLDER CONTENT: every headline, box and image below is a stand-in
+       until the real content (2 PDFs + text doc) is supplied. -->
+
+  <div class="progress"><span></span></div>
+  <nav class="dots" aria-label="Sections"></nav>
+
+  <main class="track" id="track">
+
+    <!-- 01 — Cover -->
+    <section class="panel" style="--tint: #1b2a3a">
+      <div class="bg" style="background-image: url('assets/img/01.jpg')"></div>
+      <h1 class="mega reveal">FIRST<br>NAME<br><em>LAST</em></h1>
+      <div class="box box--br reveal">
+        <p class="kicker">Curriculum Vitae</p>
+        <p>One-line positioning statement goes here.</p>
+        <p class="hint">Scroll →</p>
+      </div>
+    </section>
+
+    <!-- 02 — Intro (long text lives in the pop-out) -->
+    <section class="panel" style="--tint: #3a2a1b">
+      <div class="bg" style="background-image: url('assets/img/02.jpg')"></div>
+      <h2 class="mega reveal">WHO<br><em>I AM</em></h2>
+      <div class="box box--bl reveal">
+        <p class="kicker">Introduction</p>
+        <p>A short teaser of the intro text — two or three lines at most.</p>
+        <button class="btn" data-open="intro">Read the full intro ＋</button>
+      </div>
+    </section>
+
+    <!-- 03 — Statement -->
+    <section class="panel" style="--tint: #1b3a2c">
+      <div class="bg" style="background-image: url('assets/img/03.jpg')"></div>
+      <h2 class="mega mega--wide reveal">BIG BOLD<br>STATEMENT<br><em>HERE.</em></h2>
+    </section>
+
+    <!-- 04 — Experience -->
+    <section class="panel" style="--tint: #2c1b3a">
+      <div class="bg" style="background-image: url('assets/img/04.jpg')"></div>
+      <h2 class="mega reveal">EXPE&shy;RIENCE</h2>
+      <div class="box box--tr reveal">
+        <p class="kicker">2020 — Present</p>
+        <h3>Role / Company</h3>
+        <p>Headline achievement in one sentence.</p>
+        <button class="btn" data-open="exp1">More ＋</button>
+      </div>
+    </section>
+
+    <!-- 05 — Numbers -->
+    <section class="panel" style="--tint: #3a1b1b">
+      <div class="bg" style="background-image: url('assets/img/05.jpg')"></div>
+      <div class="stats reveal">
+        <div><b>20+</b><span>years</span></div>
+        <div><b>00</b><span>metric</span></div>
+        <div><b>00</b><span>metric</span></div>
+      </div>
+    </section>
+
+    <!-- 06 — Download -->
+    <section class="panel panel--end" style="--tint: #111">
+      <div class="bg" style="background-image: url('assets/img/06.jpg')"></div>
+      <h2 class="mega reveal">THE<br><em>FULL CV</em></h2>
+      <div class="box box--center reveal">
+        <p>Everything above, on paper.</p>
+        <a class="btn btn--big" href="assets/cv.pdf" download>Download PDF ↓</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pop-out reader -->
+  <div class="reader" id="reader" hidden>
+    <div class="reader__scrim" data-close></div>
+    <article class="reader__card" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+      <button class="reader__close" data-close aria-label="Close">×</button>
+      <div class="reader__body" id="reader-body"></div>
+    </article>
+  </div>
+
+  <!-- Long-form texts for the pop-out (keyed by data-open) -->
+  <template id="t-intro">
+    <h2 id="reader-title">Introduction</h2>
+    <p>Placeholder for the full introduction text. This box is designed for comfortable reading: a narrow column, generous line height, and its own scroll.</p>
+    <p>Paragraph two…</p>
+    <p>Paragraph three…</p>
+  </template>
+  <template id="t-exp1">
+    <h2 id="reader-title">Role / Company</h2>
+    <p>Placeholder for the detailed description of this role.</p>
+  </template>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
