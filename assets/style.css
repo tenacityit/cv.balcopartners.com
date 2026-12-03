@@ -191,3 +191,93 @@ a { color: inherit; }
   .bg { transform: none; }
   .reader__card, .reader__scrim { animation: none; }
 }
+
+/* =========================================================
+   POPS! — Art Assets deck (tile + floating window)
+   ========================================================= */
+:root { --aa-red: #c8000a; --slab: "Alfa Slab One", "Rockwell Extra Bold", Rockwell, Georgia, serif; }
+
+.pops-tile {
+  position: absolute; left: 5vw; top: 10vh;
+  width: min(34vh, 30vw); aspect-ratio: 1;
+  border: 0; padding: 0; cursor: pointer; color: #fff;
+  background: #222 url('pops/map.jpg') center / cover;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+}
+.pops-tile:hover, .pops-tile:focus-visible { transform: scale(1.04) rotate(-1deg); box-shadow: 0 26px 70px rgba(0,0,0,.45); }
+.pops-tile__dot {
+  position: absolute; left: 50%; top: 46%; translate: -50% -50%;
+  width: 46%; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--aa-red); font: 400 clamp(.9rem, 2.6vh, 1.6rem) var(--slab);
+}
+.pops-tile__cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: .6rem .8rem;
+  background: rgba(0,0,0,.72); font: 700 .72rem/1.2 var(--text); letter-spacing: .12em; text-transform: uppercase; text-align: left;
+}
+
+.pops { position: fixed; inset: 0; z-index: 30; }
+.pops[hidden] { display: none; }
+.pops__scrim { position: absolute; inset: 0; background: rgba(0,0,0,.78); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: fade .3s; }
+.pops__win {
+  position: absolute; inset: 3.5vh 3.5vw;
+  background: #fff; color: #333; overflow: hidden;
+  box-shadow: 0 30px 120px rgba(0,0,0,.7);
+  animation: zoom .5s cubic-bezier(.2,.9,.25,1.1);
+}
+.pops__close {
+  position: absolute; top: .8rem; right: .8rem; z-index: 2;
+  width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer;
+  background: #111; color: #fff; font-size: 1.8rem; line-height: 1;
+  box-shadow: 0 0 0 2px #fff;
+}
+.pops__close:hover { background: var(--aa-red); }
+.pops__scroll { height: 100%; overflow-y: auto; scroll-snap-type: y proximity; overscroll-behavior: contain; }
+
+.pg { position: relative; min-height: 100%; scroll-snap-align: start; overflow: hidden; }
+.pg--red { background: var(--aa-red); color: #fff; }
+
+/* cover: a | artassets | A */
+.pg--cover { display: grid; place-items: center; }
+.aa { display: flex; align-items: center; gap: .5rem; font-family: "Bell MT", Georgia, "Times New Roman", serif; font-size: clamp(4rem, 13vh, 9rem); line-height: 1; }
+.aa i { writing-mode: vertical-rl; font: 400 .7rem/1 var(--text); letter-spacing: .35em; opacity: .9; }
+
+/* map + red circle */
+.pg--map { background: #111 url('pops/map.jpg') center / cover; display: grid; place-items: center; }
+.pops__circle {
+  width: min(44vh, 60vw); aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--aa-red); color: #fff; font: 400 clamp(2rem, 7vh, 4.4rem) var(--slab);
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+.pops__hint { position: absolute; bottom: 3vh; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-size: .8rem; }
+
+/* artist title page: red slab name sitting on a red rule */
+.pg--title { display: flex; flex-direction: column; justify-content: center; padding: 0 8% 0 0; }
+.bar {
+  font: 400 clamp(2rem, 6.5vh, 4.2rem)/1 var(--slab); color: var(--aa-red);
+  padding: 0 0 .12em 4vw; border-bottom: clamp(8px, 1.4vh, 14px) solid var(--aa-red);
+  max-width: 92%;
+}
+.bio { max-width: 860px; padding: 1.3rem 0 0 4vw; font-weight: 350; font-size: clamp(1.05rem, 2.3vh, 1.3rem); line-height: 1.65; color: #3a3a3a; }
+.bio p + p { margin-top: .9em; }
+
+/* collage page: justified rows */
+.pg--grid { display: flex; flex-wrap: wrap; align-content: center; gap: 10px; padding: 4vh 4vw; }
+.pg--grid::after { content: ""; flex: 999 1 0; }
+.pg--grid figure { flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--h)); height: var(--h); max-width: 100%; }
+.pg--grid img { display: block; width: 100%; height: 100%; object-fit: cover; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+
+.pg--end { display: grid; place-items: center; text-align: center; font-size: 1rem; letter-spacing: .05em; }
+.pg--end a { text-decoration: none; }
+.pops__wordmark { position: absolute; right: 3vw; bottom: 3vh; font-size: .8rem; letter-spacing: .4em; }
+
+@media (max-width: 760px) {
+  .pops-tile { left: 5vw; top: auto; bottom: 47vh; width: 40vw; }
+  .pops__win { inset: 0; }
+  .pg--grid { --h: 22vh !important; padding: 7vh 3vw 3vh; }
+  .pg--grid figure { flex-basis: 40%; }
+  .pg--grid figure:only-child, .pg--grid:has(> figure:nth-child(2):last-of-type) figure { flex-basis: 100%; height: auto; }
+  .pg--grid figure:only-child img, .pg--grid:has(> figure:nth-child(2):last-of-type) img { height: auto; }
+}

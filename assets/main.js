@@ -6,6 +6,9 @@
   const reader = document.getElementById('reader');
   const readerBody = document.getElementById('reader-body');
   const pad = n => String(n).padStart(2, '0');
+  const pops = document.getElementById('pops');
+  const popsScroll = document.getElementById('pops-scroll');
+  const modalOpen = () => !reader.hidden || !pops.hidden;
   let lastFocus = null;
 
   document.getElementById('tot').textContent = pad(panels.length);
@@ -19,7 +22,7 @@
   // Mouse wheel / trackpad -> one panel per gesture
   let locked = false;
   track.addEventListener('wheel', e => {
-    if (!reader.hidden) return;
+    if (modalOpen()) return;
     const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     e.preventDefault();
     if (locked || Math.abs(d) < 6) return;
@@ -29,6 +32,12 @@
   }, { passive: false });
 
   addEventListener('keydown', e => {
+    if (!pops.hidden) {
+      if (e.key === 'Escape') closePops();
+      else if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); popsScroll.scrollBy({ top: popsScroll.clientHeight, behavior: 'smooth' }); }
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); popsScroll.scrollBy({ top: -popsScroll.clientHeight, behavior: 'smooth' }); }
+      return;
+    }
     if (!reader.hidden) { if (e.key === 'Escape') closeReader(); return; }
     const k = e.key;
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); go(index() + 1); }
@@ -66,7 +75,18 @@
   };
   const closeReader = () => { reader.hidden = true; lastFocus?.focus(); };
 
+  // POPS! floating window
+  const openPops = () => {
+    lastFocus = document.activeElement;
+    popsScroll.scrollTop = 0;
+    pops.hidden = false;
+    pops.querySelector('.pops__close').focus();
+  };
+  const closePops = () => { pops.hidden = true; lastFocus?.focus(); };
+
   document.addEventListener('click', e => {
+    if (e.target.closest('[data-pops]')) return openPops();
+    if (e.target.closest('[data-pops-close]')) return closePops();
     const t = e.target.closest('[data-open],[data-close],[data-step],[data-goto]');
     if (!t) return;
     if (t.dataset.open) openReader(t.dataset.open);
