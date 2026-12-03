@@ -2,19 +2,13 @@
   const track = document.getElementById('track');
   const panels = [...track.querySelectorAll('.panel')];
   const bar = document.querySelector('.progress span');
-  const dotsNav = document.querySelector('.dots');
+  const cur = document.getElementById('cur');
   const reader = document.getElementById('reader');
   const readerBody = document.getElementById('reader-body');
+  const pad = n => String(n).padStart(2, '0');
   let lastFocus = null;
 
-  // Dots
-  const dots = panels.map((p, i) => {
-    const b = document.createElement('button');
-    b.setAttribute('aria-label', `Section ${i + 1}`);
-    b.onclick = () => go(i);
-    dotsNav.appendChild(b);
-    return b;
-  });
+  document.getElementById('tot').textContent = pad(panels.length);
 
   const index = () => Math.round(track.scrollLeft / track.clientWidth);
   const go = i => {
@@ -22,45 +16,42 @@
     track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
   };
 
-  // Vertical wheel -> one panel per gesture
+  // Mouse wheel / trackpad -> one panel per gesture
   let locked = false;
   track.addEventListener('wheel', e => {
     if (!reader.hidden) return;
     const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-    if (Math.abs(d) < 4) return;
     e.preventDefault();
-    if (locked) return;
+    if (locked || Math.abs(d) < 6) return;
     locked = true;
     go(index() + Math.sign(d));
-    setTimeout(() => (locked = false), 700);
+    setTimeout(() => (locked = false), 750);
   }, { passive: false });
 
-  // Keyboard
   addEventListener('keydown', e => {
     if (!reader.hidden) { if (e.key === 'Escape') closeReader(); return; }
-    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(index() + 1); }
-    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(index() - 1); }
-    if (e.key === 'Home') go(0);
-    if (e.key === 'End') go(panels.length - 1);
+    const k = e.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); go(index() + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); go(index() - 1); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(panels.length - 1);
   });
 
-  // Progress, parallax, active dot
+  // Progress, counter, parallax
   const onScroll = () => {
     const w = track.clientWidth, x = track.scrollLeft;
-    const max = track.scrollWidth - w || 1;
-    bar.style.width = (x / max) * 100 + '%';
+    bar.style.width = (x / (track.scrollWidth - w || 1)) * 100 + '%';
+    cur.textContent = pad(index() + 1);
     panels.forEach((p, i) => p.querySelector('.bg')?.style.setProperty('--shift', ((i * w - x) / w).toFixed(3)));
-    const cur = index();
-    dots.forEach((d, i) => d.setAttribute('aria-current', i === cur));
   };
   track.addEventListener('scroll', () => requestAnimationFrame(onScroll), { passive: true });
   addEventListener('resize', onScroll);
   onScroll();
 
-  // Reveal text as panels enter
+  // Reveal text as panels come into view
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => en.isIntersecting && en.target.classList.add('in'));
-  }, { root: track, threshold: 0.45 });
+  }, { root: track, threshold: 0.4 });
   panels.forEach(p => io.observe(p));
 
   // Pop-out reader
@@ -74,9 +65,13 @@
     reader.querySelector('.reader__close').focus();
   };
   const closeReader = () => { reader.hidden = true; lastFocus?.focus(); };
+
   document.addEventListener('click', e => {
-    const open = e.target.closest('[data-open]');
-    if (open) openReader(open.dataset.open);
-    if (e.target.closest('[data-close]')) closeReader();
+    const t = e.target.closest('[data-open],[data-close],[data-step],[data-goto]');
+    if (!t) return;
+    if (t.dataset.open) openReader(t.dataset.open);
+    else if (t.hasAttribute('data-close')) closeReader();
+    else if (t.dataset.step) go(index() + Number(t.dataset.step));
+    else if (t.dataset.goto) go(panels.indexOf(document.getElementById(t.dataset.goto)));
   });
 })();

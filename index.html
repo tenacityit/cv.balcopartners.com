@@ -3,79 +3,226 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CV — Balco Partners</title>
-  <meta name="description" content="CV — Balco Partners">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <title>Bobbi Koz Paley — ChangeMaker · Balco Partners</title>
+  <meta name="description" content="Bobbi Koz Paley — ChangeMaker, Founder and CEO of Balco Partners. An early player in real estate, art and cannabis before they were asset classes.">
+  <meta property="og:title" content="Bobbi Koz Paley — ChangeMaker">
+  <meta property="og:description" content="Identifying cultural shifts, investing early, and creating connections across industries.">
+  <meta property="og:image" content="https://cv.balcopartners.com/assets/img/portrait.jpg">
+  <link rel="preload" href="assets/fonts/anton-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <!-- PLACEHOLDER CONTENT: every headline, box and image below is a stand-in
-       until the real content (2 PDFs + text doc) is supplied. -->
-
   <div class="progress"><span></span></div>
-  <nav class="dots" aria-label="Sections"></nav>
+  <div class="counter" aria-hidden="true"><b id="cur">01</b> / <span id="tot">01</span></div>
+  <div class="arrows">
+    <button data-step="-1" aria-label="Previous">←</button>
+    <button data-step="1" aria-label="Next">→</button>
+  </div>
 
   <main class="track" id="track">
 
-    <!-- 01 — Cover -->
-    <section class="panel" style="--tint: #1b2a3a">
-      <div class="bg" style="background-image: url('assets/img/01.jpg')"></div>
-      <h1 class="mega reveal">FIRST<br>NAME<br><em>LAST</em></h1>
-      <div class="box box--br reveal">
-        <p class="kicker">Curriculum Vitae</p>
-        <p>One-line positioning statement goes here.</p>
-        <p class="hint">Scroll →</p>
-      </div>
-    </section>
-
-    <!-- 02 — Intro (long text lives in the pop-out) -->
-    <section class="panel" style="--tint: #3a2a1b">
-      <div class="bg" style="background-image: url('assets/img/02.jpg')"></div>
-      <h2 class="mega reveal">WHO<br><em>I AM</em></h2>
+    <!-- HERO -->
+    <section class="panel panel--split panel--ink" aria-label="Bobbi Koz Paley">
+      <div class="half bg" style="background-image:url('assets/img/portrait.jpg')"></div>
+      <h1 class="mega reveal">BOBBI<br>KOZ<br><em>PALEY</em></h1>
       <div class="box box--bl reveal">
-        <p class="kicker">Introduction</p>
-        <p>A short teaser of the intro text — two or three lines at most.</p>
-        <button class="btn" data-open="intro">Read the full intro ＋</button>
+        <p class="kicker">ChangeMaker</p>
+        <p class="lead">Founder &amp; CEO, Balco Partners</p>
+        <p class="hint">Scroll, swipe or use the arrow keys →</p>
       </div>
     </section>
 
-    <!-- 03 — Statement -->
-    <section class="panel" style="--tint: #1b3a2c">
-      <div class="bg" style="background-image: url('assets/img/03.jpg')"></div>
-      <h2 class="mega mega--wide reveal">BIG BOLD<br>STATEMENT<br><em>HERE.</em></h2>
+    <!-- ABOUT -->
+    <section class="panel" aria-label="About">
+      <div class="bg bg--soft" style="background-image:url('assets/img/brooklyn-street.jpg')"></div>
+      <h2 class="mega reveal">EARLY.<br>EVERY<br><em>TIME.</em></h2>
+      <div class="box box--br reveal">
+        <p class="kicker">About</p>
+        <p>Real estate, art and cannabis — Bobbi was in before any of them were asset classes. A pioneer in Design Thinking who identifies cultural shifts, invests early and connects people across industries.</p>
+        <button class="btn" data-open="about">Read the full story ＋</button>
+      </div>
     </section>
 
-    <!-- 04 — Experience -->
-    <section class="panel" style="--tint: #2c1b3a">
-      <div class="bg" style="background-image: url('assets/img/04.jpg')"></div>
-      <h2 class="mega reveal">EXPE&shy;RIENCE</h2>
+    <!-- TIMELINE OPENER -->
+    <section class="panel panel--accent" aria-label="Cultural shifts and action">
+      <h2 class="mega mega--xl reveal">CULTURAL<br>SHIFTS<br><em>&amp; ACTION</em></h2>
+      <p class="aside reveal">Six decades of getting there first →</p>
+    </section>
+
+    <section class="panel panel--ink" aria-label="1960s">
+      <div class="decade reveal">1960s</div>
       <div class="box box--tr reveal">
-        <p class="kicker">2020 — Present</p>
-        <h3>Role / Company</h3>
-        <p>Headline achievement in one sentence.</p>
-        <button class="btn" data-open="exp1">More ＋</button>
+        <p class="kicker">Art</p>
+        <h3>Kozmopolitan Gallery</h3>
+        <p>Founded Kozmopolitan Gallery and worked with prominent European galleries to bring artists to the US as the New York art scene was erupting.</p>
       </div>
     </section>
 
-    <!-- 05 — Numbers -->
-    <section class="panel" style="--tint: #3a1b1b">
-      <div class="bg" style="background-image: url('assets/img/05.jpg')"></div>
+    <section class="panel panel--paper" aria-label="1970s">
+      <div class="decade reveal">1970s</div>
+      <div class="box box--tr box--light reveal">
+        <p class="kicker">SoHo</p>
+        <h3>142 Greene Street</h3>
+        <p>Purchased 142 Greene Street in SoHo for Kozmopolitan Gallery when the neighborhood was gritty and undeveloped.</p>
+      </div>
+    </section>
+
+    <section class="panel panel--ink" aria-label="1980s">
+      <div class="decade reveal">1980s</div>
+      <div class="box box--tr reveal">
+        <p class="kicker">Real Estate</p>
+        <h3>Realty Advisory Services</h3>
+        <p>Co-founded the Realty Advisory Services Real Estate Fund to buy value-add property for the creative community. Investors included Lazard Partners, Walter Wriston, Equitable, TIAA and a number of family offices.</p>
+      </div>
+    </section>
+
+    <section class="panel panel--paper" aria-label="1990s">
+      <div class="decade reveal">1990s</div>
+      <div class="box box--tr box--light reveal">
+        <p class="kicker">Art × Real Estate</p>
+        <h3>Art Assets</h3>
+        <p>Founded Art Assets, an art advisory firm providing financial tools for real estate owners, developers and asset managers — including ArtLease, Turnkey Services, and thought leadership for the art, real estate and business communities.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="2000s">
+      <div class="bg" style="background-image:url('assets/img/brooklyn-street.jpg')"></div>
+      <div class="decade decade--light reveal">2000s</div>
+      <div class="box box--tr reveal">
+        <p class="kicker">Brooklyn</p>
+        <h3>Nine buildings</h3>
+        <p>Redeveloped nine buildings in downtown Brooklyn as the borough became a brand, monetizing a once-neglected block by creating community, destination and buzz.</p>
+        <button class="btn" data-goto="atlantic">See Atlantic Gardens →</button>
+      </div>
+    </section>
+
+    <section class="panel panel--ink" aria-label="2010s">
+      <div class="decade reveal">2010s</div>
+      <div class="box box--tr reveal">
+        <p class="kicker">Cannabis</p>
+        <h3>An ecosystem</h3>
+        <p>Created an ecosystem of cannabis investments — anticipating the cultural, economic and technological transformation of the industry.</p>
+      </div>
+    </section>
+
+    <section class="panel panel--accent" aria-label="2020">
+      <div class="decade decade--light reveal">2020</div>
+      <div class="box box--tr reveal">
+        <p class="kicker">Wellness</p>
+        <h3>Balco Partners emerges</h3>
+        <p>A cannabis company on purpose: next-generation products by women, for women — who comprise 85% of global buying power.</p>
+        <button class="btn" data-open="balco">About Balco ＋</button>
+      </div>
+    </section>
+
+    <section class="panel panel--paper" aria-label="Baltimore">
+      <div class="decade reveal">NOW</div>
+      <div class="box box--tr box--light reveal">
+        <p class="kicker">Baltimore</p>
+        <h3>The city's next chapter</h3>
+        <p>An active connector and advocate, bringing together developers, artists, entrepreneurs and community partners around redevelopment, placemaking and cultural renewal.</p>
+        <button class="btn" data-open="baltimore">Read more ＋</button>
+      </div>
+    </section>
+
+    <!-- ATLANTIC GARDENS -->
+    <section class="panel" id="atlantic" aria-label="Atlantic Gardens">
+      <div class="bg" style="background-image:url('assets/img/pop.jpg')"></div>
+      <h2 class="mega mega--top mega--md reveal">ATLANTIC<br><em>GARDENS</em></h2>
+      <p class="aside aside--light reveal">Case study · Downtown Brooklyn</p>
+    </section>
+
+    <section class="panel" aria-label="Before">
+      <div class="bg" style="background-image:url('assets/img/before.jpg')"></div>
+      <div class="stamp reveal">BEFORE</div>
+      <div class="box box--tr reveal">
+        <p class="kicker">The Transformation</p>
+        <h3>Creating community and opportunity</h3>
+        <p>Near Atlantic Terminal and the Barclays Center, at the intersection of ten Brooklyn neighborhoods, Atlantic Gardens had suffered decades of decline.</p>
+        <button class="btn" data-open="atlantic">Read the story ＋</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="After">
+      <div class="bg" style="background-image:url('assets/img/brooklyn-street.jpg')"></div>
+      <div class="stamp reveal">AFTER</div>
+      <div class="box box--tr reveal">
+        <p>A thriving retail community and a regenerated micro-neighborhood — setting a high bar for other developers.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Destination">
+      <div class="bg" style="background-image:url('assets/img/familia.jpg')"></div>
+      <div class="stamp reveal">DESTINATION</div>
+      <div class="box box--tr reveal">
+        <p class="kicker">We Are Familia</p>
+        <h3>Into the fabric of Downtown Brooklyn</h3>
+        <p>A local artists' collective turned a former Domino's Pizza shop into a vibrant gallery and event space.</p>
+        <button class="btn" data-open="familia">Read more ＋</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Community, destination, buzz">
+      <div class="bg" style="background-image:url('assets/img/artist.jpg')"></div>
+      <h2 class="mega reveal">COMMUNITY.<br>DESTINATION.<br><em>BUZZ.</em></h2>
+    </section>
+
+    <!-- WOMEN -->
+    <section class="panel panel--accent" aria-label="Women and capital">
+      <h2 class="mega mega--top mega--sm reveal">BY WOMEN.<br>FOR WOMEN.</h2>
       <div class="stats reveal">
-        <div><b>20+</b><span>years</span></div>
-        <div><b>00</b><span>metric</span></div>
-        <div><b>00</b><span>metric</span></div>
+        <div><b>$20T</b><span>Women control over $20 trillion in worldwide spending<sup>1</sup></span></div>
+        <div><b>60%</b><span>of all personal wealth in the U.S.<sup>2</sup></span></div>
+        <div><b>40%</b><span>of U.S. working women now out-earn their husbands<sup>3</sup></span></div>
+      </div>
+      <p class="sources">1 Muhtar Kent, Chairman &amp; CEO, The Coca-Cola Company, Oct 2010 · 2 Federal Reserve, MassMutual Financial Group, BusinessWeek, Gallup · 3 U.S. Bureau of Labor Statistics</p>
+    </section>
+
+    <!-- BOARDS -->
+    <section class="panel panel--ink" aria-label="Board experience">
+      <h2 class="mega reveal">FORTY<br>YEARS OF<br><em>BOARDS</em></h2>
+      <div class="box box--br reveal">
+        <p class="kicker">Current boards</p>
+        <ul>
+          <li>ArcView / WIN — Chair</li>
+          <li>Municipal Art Society — Board of Directors, 2016–present</li>
+          <li>New York Hall of Science — President's Council, 2018–present</li>
+          <li>Floating Tower — Board of Directors, 2013–present</li>
+        </ul>
+        <button class="btn" data-open="boards">All boards ＋</button>
       </div>
     </section>
 
-    <!-- 06 — Download -->
-    <section class="panel panel--end" style="--tint: #111">
-      <div class="bg" style="background-image: url('assets/img/06.jpg')"></div>
+    <section class="panel panel--paper" aria-label="Co-founder">
+      <h2 class="mega mega--xl reveal">SPOTS<br>A NEED.<br><em>BUILDS IT.</em></h2>
+      <div class="box box--br box--light reveal">
+        <p class="kicker">Co-founder</p>
+        <p>Harvard Taubman Center Advisory Board <b>1989</b> · Women's Leadership Board <b>1993</b> · Real Estate Academic Initiative <b>2003</b> · ULI Women's Leadership Initiative <b>2010</b> · ArcView Women's Investment Network, Chair <b>2018</b></p>
+      </div>
+    </section>
+
+    <!-- SPEAKING -->
+    <section class="panel panel--ink" aria-label="Speaking and education">
+      <h2 class="mega reveal">ON<br><em>STAGE</em></h2>
+      <div class="box box--br reveal">
+        <p class="kicker">Speaking engagements</p>
+        <p>Cannabis Industry Conference · ArcView · ICBC · IC3 · Columbia Business School · Harvard University · Princeton University · Urban Land Institute NY / USA / Global</p>
+        <p class="kicker kicker--gap">Education</p>
+        <p>Boston University, B.S. Social Psychology &amp; Fine Arts<br>Real Estate Advanced Courses, Columbia &amp; Harvard</p>
+        <button class="btn" data-open="speaking">Talks &amp; awards ＋</button>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD -->
+    <section class="panel panel--split panel--ink" aria-label="Download CV">
+      <div class="half bg" style="background-image:url('assets/img/portrait-garden.jpg')"></div>
       <h2 class="mega reveal">THE<br><em>FULL CV</em></h2>
-      <div class="box box--center reveal">
-        <p>Everything above, on paper.</p>
-        <a class="btn btn--big" href="assets/cv.pdf" download>Download PDF ↓</a>
+      <div class="box box--bl reveal">
+        <p>Everything here, on paper.</p>
+        <a class="btn btn--big" href="assets/Bobbi-Koz-Paley-CV.pdf" download>Download PDF ↓</a>
+        <p class="kicker kicker--gap">Contact</p>
+        <p><a href="mailto:bobbi.paley@balcopartners.com">bobbi.paley@balcopartners.com</a></p>
       </div>
     </section>
 
@@ -90,16 +237,90 @@
     </article>
   </div>
 
-  <!-- Long-form texts for the pop-out (keyed by data-open) -->
-  <template id="t-intro">
-    <h2 id="reader-title">Introduction</h2>
-    <p>Placeholder for the full introduction text. This box is designed for comfortable reading: a narrow column, generous line height, and its own scroll.</p>
-    <p>Paragraph two…</p>
-    <p>Paragraph three…</p>
+  <template id="t-about">
+    <p class="kicker">About</p>
+    <h2 id="reader-title">ChangeMaker</h2>
+    <p>Bobbi Koz Paley is a ChangeMaker with a proven track record of identifying cultural shifts, investing early, and creating connections across multiple industries and sectors. She has been on the cusp of myriad cultural trends in her lifetime, establishing herself as an early player in real estate, art, and cannabis before they were asset classes. A pioneer in Design Thinking, she has consistently embraced innovation and opportunity to create value.</p>
+    <p>In her civic life, Bobbi spots a need and turns it into an opportunity. She has a long history of co-founding organizations and boards, including Harvard University Taubman Center Advisory Board in 1989, Women's Leadership Board in 1993, Real Estate Academic Initiative in 2003, Women's Leadership Initiative at Urban Land Institute in 2010, and ArcView Women's Investment Network (Chair) in 2018.</p>
+    <p>In Baltimore, Bobbi has become an active connector and advocate for the city's next chapter, bringing together developers, artists, entrepreneurs, and community partners around projects focused on redevelopment, placemaking, and cultural renewal. Her work aims to fuse a collection of ambitious yet sometimes disparate ideas into a larger vision for Baltimore's future, identifying possibilities that would otherwise be overlooked.</p>
   </template>
-  <template id="t-exp1">
-    <h2 id="reader-title">Role / Company</h2>
-    <p>Placeholder for the detailed description of this role.</p>
+
+  <template id="t-balco">
+    <p class="kicker">Balco Partners</p>
+    <h2 id="reader-title">A cannabis company on purpose</h2>
+    <p>Bobbi founded Balco Partners to combine her investments and thought leadership with a Ring of Leaders who are creating the new model for wellness worldwide. Balco unites key stakeholders with shared resources, scientific rigor, medical and patient education, and data.</p>
+    <p>Balco is a cannabis company on purpose, developing and acquiring next-generation products by women and for women, who comprise 85% of global buying power. The complex integration company model creates the infrastructure and capitalization for Balco's interlocking sets of products and services.</p>
+    <p>With offices in Lee, Massachusetts, in the heart of the Berkshires, Balco is utilizing economic development in concert with its Ring of Leaders to create a 21st-century Cannabis Campus, with leading companies ready to expand to the Northeast corridor. There are 40 million people in a three-hour trade area.</p>
+  </template>
+
+  <template id="t-baltimore">
+    <p class="kicker">Baltimore</p>
+    <h2 id="reader-title">The city's next chapter</h2>
+    <p>In Baltimore, Bobbi has become an active connector and advocate for the city's next chapter, bringing together developers, artists, entrepreneurs, and community partners around projects focused on redevelopment, placemaking, and cultural renewal.</p>
+    <p>Her work aims to fuse a collection of ambitious yet sometimes disparate ideas into a larger vision for Baltimore's future, identifying possibilities that would otherwise be overlooked.</p>
+  </template>
+
+  <template id="t-atlantic">
+    <p class="kicker">Case study</p>
+    <h2 id="reader-title">The Transformation of Atlantic Gardens</h2>
+    <p><em>Creating Community and Opportunity</em></p>
+    <p>Located near Atlantic Terminal and the Barclays Center at the intersection of ten Brooklyn neighborhoods, Atlantic Gardens suffered from a decades-long decline, a stagnation in business enterprise, and a disintegration of a once vibrant community.</p>
+    <p>Art Assets President Bobbi Koz Paley identified an opportunity to create a thriving retail community and regenerate the micro-neighborhood while setting a high bar for other developers.</p>
+  </template>
+
+  <template id="t-familia">
+    <p class="kicker">Case study</p>
+    <h2 id="reader-title">We Are Familia</h2>
+    <p><em>Integrating Atlantic Gardens into the fabric of Downtown Brooklyn</em></p>
+    <p>Bobbi Koz Paley invited We Are Familia, a local artists' collective, to establish a gallery and event space at Atlantic Gardens. The group transformed a former Domino's Pizza shop into a vibrant exhibition space with a wide range of programming that further amplified Art Assets' efforts to attract new tenants.</p>
+  </template>
+
+  <template id="t-boards">
+    <p class="kicker">Board experience</p>
+    <h2 id="reader-title">Boards</h2>
+    <p>In her civic life, Bobbi spots a need and turns it into an opportunity. She has a forty-year history of co-founding organizations and boards.</p>
+    <h3>Current</h3>
+    <ul>
+      <li>ArcView / WIN (Women's Investment Network): Chair</li>
+      <li>Municipal Art Society: Board of Directors, 2016–present</li>
+      <li>New York Hall of Science: President's Council, 2018–present</li>
+      <li>Floating Tower: Board of Directors, 2013–present</li>
+    </ul>
+    <h3>Former</h3>
+    <ul>
+      <li>Harvard University Kennedy School of Government
+        <ul><li>Taubman Center, 1989–1996</li><li>Women's Leadership Board, 1993–2004</li></ul></li>
+      <li>Harvard University Graduate School of Design
+        <ul><li>Real Estate Academic Initiative, 2004–2016</li><li>Program Chair, 2004–2005</li></ul></li>
+      <li>Storefront Artists Project, Pittsfield, Massachusetts, 2004–2010</li>
+      <li>Brooklyn Philharmonic: Board of Directors Executive Committee, 2004–2010</li>
+      <li>Council on Foreign Relations: US Foreign Policy and Women Advisory Board, 2003–2008</li>
+      <li>Eldridge Street Project: Board Member, 1989–2004</li>
+      <li>Synagogue Central Women's Focus: Co-Founder, 1987</li>
+      <li>Association of Real Estate Women: Co-Founder, 1978</li>
+    </ul>
+  </template>
+
+  <template id="t-speaking">
+    <p class="kicker">Speaking engagements</p>
+    <h2 id="reader-title">Talks &amp; awards</h2>
+    <ul>
+      <li>Cannabis Industry Conference
+        <ul>
+          <li>ArcView, ICBC, IC3</li>
+          <li>Real Estate as Infrastructure, New York, 2017</li>
+          <li>Cash to Cache: How Women Make the Difference, Los Angeles, 2017</li>
+          <li>Pain, Politicians, and Patients, New York, 2018</li>
+        </ul></li>
+      <li>ArcView
+        <ul><li>ACBC, IC3, CannaGather Award</li></ul></li>
+      <li>Columbia Business School</li>
+      <li>Harvard University</li>
+      <li>Urban Land Institute / NY / USA / Global Conferences</li>
+      <li>Princeton University</li>
+    </ul>
+    <h3>Education</h3>
+    <p>Boston University, B.S., Social Psychology and Fine Arts<br>Real Estate Advanced Courses, Columbia University and Harvard University</p>
   </template>
 
   <script src="assets/main.js"></script>
