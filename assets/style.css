@@ -203,9 +203,27 @@ a { color: inherit; }
   border: 0; padding: 0; cursor: pointer; color: #fff;
   background: #222 url('pops/map.jpg') center / cover;
   box-shadow: 0 18px 50px rgba(0,0,0,.35);
-  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
 }
-.pops-tile:hover, .pops-tile:focus-visible { transform: scale(1.04) rotate(-1deg); box-shadow: 0 26px 70px rgba(0,0,0,.45); }
+
+/* Clickable tiles (POPS!, article): swing in tilted, tilt further on hover */
+.tile {
+  --tilt: -4deg;
+  rotate: 14deg; scale: .7;
+  transition: opacity .9s ease,
+              translate 1.1s cubic-bezier(.2,.8,.2,1),
+              rotate 1.2s cubic-bezier(.34,1.56,.64,1) .15s,
+              scale 1.2s cubic-bezier(.34,1.56,.64,1) .15s,
+              box-shadow .4s;
+}
+.tile--right { --tilt: 5deg; rotate: -14deg; }
+.panel.in .tile { rotate: var(--tilt); scale: 1; }
+.panel.in .tile:hover, .panel.in .tile:focus-visible {
+  rotate: calc(var(--tilt) * 2.6); scale: 1.12;
+  box-shadow: 0 40px 90px rgba(0,0,0,.5);
+  transition: rotate .45s cubic-bezier(.34,1.56,.64,1), scale .45s cubic-bezier(.34,1.56,.64,1), box-shadow .45s;
+}
+.tile:hover .pops-tile__dot { scale: 1.12; }
+.pops-tile__dot { transition: scale .45s cubic-bezier(.34,1.56,.64,1); }
 .pops-tile__dot {
   position: absolute; left: 50%; top: 46%; translate: -50% -50%;
   width: 46%; aspect-ratio: 1; border-radius: 50%;
@@ -280,4 +298,8 @@ a { color: inherit; }
   .pg--grid figure { flex-basis: 40%; }
   .pg--grid figure:only-child, .pg--grid:has(> figure:nth-child(2):last-of-type) figure { flex-basis: 100%; height: auto; }
   .pg--grid figure:only-child img, .pg--grid:has(> figure:nth-child(2):last-of-type) img { height: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .panel.in .tile, .panel.in .tile:hover { rotate: var(--tilt); scale: 1; transition: none; }
 }
