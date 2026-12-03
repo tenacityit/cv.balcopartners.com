@@ -6,9 +6,8 @@
   const reader = document.getElementById('reader');
   const readerBody = document.getElementById('reader-body');
   const pad = n => String(n).padStart(2, '0');
-  const pops = document.getElementById('pops');
-  const popsScroll = document.getElementById('pops-scroll');
-  const modalOpen = () => !reader.hidden || !pops.hidden;
+  let win = null;   // currently open floating window (POPS!, press), if any
+  const modalOpen = () => !reader.hidden || !!win;
   let lastFocus = null;
 
   document.getElementById('tot').textContent = pad(panels.length);
@@ -32,10 +31,12 @@
   }, { passive: false });
 
   addEventListener('keydown', e => {
-    if (!pops.hidden) {
-      if (e.key === 'Escape') closePops();
-      else if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); popsScroll.scrollBy({ top: popsScroll.clientHeight, behavior: 'smooth' }); }
-      else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); popsScroll.scrollBy({ top: -popsScroll.clientHeight, behavior: 'smooth' }); }
+    if (win) {
+      const sc = win.querySelector('.pops__scroll');
+      const page = sc.clientHeight * 0.9;
+      if (e.key === 'Escape') closeWin();
+      else if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); sc.scrollBy({ top: page, behavior: 'smooth' }); }
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); sc.scrollBy({ top: -page, behavior: 'smooth' }); }
       return;
     }
     if (!reader.hidden) { if (e.key === 'Escape') closeReader(); return; }
@@ -75,18 +76,22 @@
   };
   const closeReader = () => { reader.hidden = true; lastFocus?.focus(); };
 
-  // POPS! floating window
-  const openPops = () => {
+  // Floating windows (POPS! deck, press article)
+  const openWin = id => {
+    const el = document.getElementById(id);
+    if (!el) return;
     lastFocus = document.activeElement;
-    popsScroll.scrollTop = 0;
-    pops.hidden = false;
-    pops.querySelector('.pops__close').focus();
+    el.querySelector('.pops__scroll').scrollTop = 0;
+    el.hidden = false;
+    win = el;
+    el.querySelector('.pops__close').focus();
   };
-  const closePops = () => { pops.hidden = true; lastFocus?.focus(); };
+  const closeWin = () => { if (!win) return; win.hidden = true; win = null; lastFocus?.focus(); };
 
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-pops]')) return openPops();
-    if (e.target.closest('[data-pops-close]')) return closePops();
+    const w = e.target.closest('[data-pops]');
+    if (w) return openWin(w.dataset.pops);
+    if (e.target.closest('[data-pops-close]')) return closeWin();
     const t = e.target.closest('[data-open],[data-close],[data-step],[data-goto]');
     if (!t) return;
     if (t.dataset.open) openReader(t.dataset.open);

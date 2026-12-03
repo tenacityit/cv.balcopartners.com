@@ -303,3 +303,66 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .tile, .panel.in .tile, .panel.in .tile:hover { rotate: var(--tilt); scale: 1; transition: none; }
 }
+
+/* =========================================================
+   Press — Honeysuckle Magazine feature (tile + window)
+   ========================================================= */
+:root { --hs-pink: #ff1a75; --hs-head: "Alata", "Jost", sans-serif; --hs-body: "Mulish", "Jost", system-ui, sans-serif; }
+
+.press-tile {
+  position: absolute; left: 6vw; top: 10vh;
+  width: min(30vh, 26vw); aspect-ratio: 3 / 4;
+  border: 0; padding: 0; cursor: pointer; color: #fff; text-align: left;
+  background: #222 url('img/honeysuckle-cover.jpg') 40% center / cover;
+  box-shadow: 0 18px 50px rgba(0,0,0,.35);
+  --tilt: 5deg; rotate: -14deg;
+}
+.press-tile::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.7) 80%); }
+.press-tile > * { position: absolute; }
+.press-tile__mast {
+  left: 0; right: 0; top: 0; padding: .45rem .7rem .4rem;
+  background: var(--hs-pink); font: 400 clamp(.85rem, 2.3vh, 1.3rem)/1 var(--hs-head); letter-spacing: .04em; text-transform: uppercase;
+}
+.press-tile__title { left: .8rem; right: .8rem; bottom: 3.1rem; font: 400 clamp(1.3rem, 4vh, 2.3rem)/.95 var(--hs-head); }
+.press-tile .pops-tile__cap { background: var(--hs-pink); }
+
+.press .pops__win { background: #fff; color: #222; }
+.press .pops__close:hover { background: var(--hs-pink); }
+.press .pops__scroll { scroll-snap-type: none; }
+
+.press__cover { display: grid; grid-template-columns: 52% 48%; min-height: 100%; }
+.press__photo { background: #111 center / cover; min-height: 40vh; }
+.press__head {
+  display: flex; flex-direction: column; justify-content: center; gap: 1rem;
+  padding: 6vh 4vw; background: var(--hs-pink); color: #fff;
+}
+.press__mast { font: 400 .95rem/1 var(--hs-head); letter-spacing: .3em; text-transform: uppercase; opacity: .9; }
+.press__head h2 { font: 400 clamp(2.8rem, 9vh, 6rem)/.92 var(--hs-head); letter-spacing: -.01em; }
+.press__sub { font: 400 clamp(1.1rem, 2.6vh, 1.5rem)/1.25 var(--hs-head); }
+.press__dek { font: italic 400 clamp(1rem, 2.1vh, 1.2rem)/1.55 var(--hs-body); max-width: 30em; }
+.press__by { font: 700 .78rem/1 var(--hs-body); letter-spacing: .18em; text-transform: uppercase; }
+.press__hint { margin-top: 1rem; font: 700 .75rem/1 var(--hs-body); letter-spacing: .2em; text-transform: uppercase; opacity: .8; }
+
+.press__body { max-width: 700px; margin: 0 auto; padding: 9vh 6vw 10vh; font: 400 clamp(1.05rem, 2.2vh, 1.2rem)/1.8 var(--hs-body); color: #2a2a2a; }
+.press__body p + p { margin-top: 1.15em; }
+.press__first::first-letter {
+  float: left; margin: .06em .12em 0 0;
+  font: 400 4.8em/.8 var(--hs-head); color: var(--hs-pink);
+}
+.press__body blockquote {
+  margin: 1.6em 0; padding: .7em 0;
+  border-top: 3px solid var(--hs-pink); border-bottom: 3px solid var(--hs-pink);
+  font: 400 clamp(1.6rem, 4.2vh, 2.4rem)/1.15 var(--hs-head); color: var(--hs-pink); text-align: center;
+}
+.press__credit { margin-top: 3em; padding-top: 1.4em; border-top: 1px solid #ddd; font-size: .85rem; line-height: 1.6; color: #666; }
+.press__credit .btn { background: var(--hs-pink); color: #fff; }
+.press__credit .btn:hover { background: #111; }
+
+@media (max-width: 760px) {
+  .press-tile { left: 8vw; top: auto; bottom: 47vh; width: 46vw; }
+  .press-tile__mast { font-size: .8rem; }
+  .press-tile__title { font-size: 1.25rem; bottom: 3.4rem; }
+  .press-tile .pops-tile__cap, .pops-tile__cap { font-size: .62rem; padding: .5rem .6rem; }
+  .press__cover { grid-template-columns: 1fr; }
+  .press__photo { min-height: 46vh; }
+}
