@@ -136,8 +136,10 @@ a { color: inherit; }
 
 /* ---------- Reveal on enter ---------- */
 .reveal { opacity: 0; translate: 10vw 0; transition: opacity .9s ease, translate 1.1s cubic-bezier(.2,.8,.2,1); }
-.panel.in .reveal { opacity: 1; translate: 0 0; }
-.panel.in .box.reveal, .panel.in .aside.reveal { transition-delay: .25s; }
+.panel.in > .reveal, .panel.in > .decades .reveal { opacity: 1; translate: 0 0; }
+.panel.in > .box.reveal, .panel.in > .aside.reveal, .panel.in .dcol .box.reveal { transition-delay: .25s; }
+.panel.in .dcol:nth-child(2) .reveal { transition-delay: .2s; }
+.panel.in .dcol:nth-child(3) .reveal { transition-delay: .4s; }
 
 /* ---------- Chrome ---------- */
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 10; }
@@ -216,8 +218,8 @@ a { color: inherit; }
               box-shadow .4s;
 }
 .tile--right { --tilt: 5deg; rotate: -14deg; }
-.panel.in .tile { rotate: var(--tilt); scale: 1; }
-.panel.in .tile:hover, .panel.in .tile:focus-visible {
+.panel.in > .tile { rotate: var(--tilt); scale: 1; }
+.panel.in > .tile:hover, .panel.in > .tile:focus-visible {
   rotate: calc(var(--tilt) * 2.6); scale: 1.12;
   box-shadow: 0 40px 90px rgba(0,0,0,.5);
   transition: rotate .45s cubic-bezier(.34,1.56,.64,1), scale .45s cubic-bezier(.34,1.56,.64,1), box-shadow .45s;
@@ -301,7 +303,7 @@ a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tile, .panel.in .tile, .panel.in .tile:hover { rotate: var(--tilt); scale: 1; transition: none; }
+  .tile, .panel.in > .tile, .panel.in > .tile:hover { rotate: var(--tilt); scale: 1; transition: none; }
 }
 
 /* =========================================================
@@ -365,4 +367,76 @@ a { color: inherit; }
   .press-tile .pops-tile__cap, .pops-tile__cap { font-size: .62rem; padding: .5rem .6rem; }
   .press__cover { grid-template-columns: 1fr; }
   .press__photo { min-height: 46vh; }
+}
+
+/* =========================================================
+   Vertical stacks: a panel you scroll DOWN through before moving on
+   ========================================================= */
+.panel--stack { background: var(--ink); }
+.vstack {
+  position: absolute; inset: 0;
+  overflow-y: auto; overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+.vstack::-webkit-scrollbar { display: none; }
+.vstack > .panel { height: 100%; width: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+
+.vhint {
+  position: absolute; left: 50%; bottom: 3vh; translate: -50% 0; z-index: 2;
+  font: 700 .78rem/1 var(--text); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;
+  padding: .7rem 1.1rem; background: rgba(0,0,0,.55); color: #fff;
+  animation: bob 1.8s ease-in-out infinite;
+}
+.panel--paper .vhint { background: var(--ink); }
+@keyframes bob { 50% { translate: -50% 6px; } }
+
+.vdots {
+  position: absolute; right: 2.2vw; top: 50%; translate: 0 -50%; z-index: 5;
+  display: flex; flex-direction: column; gap: .55rem;
+}
+.vdots button {
+  width: 11px; height: 11px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 2px solid #fff; background: transparent; box-shadow: 0 0 0 1px rgba(0,0,0,.25);
+}
+.vdots button[aria-current="true"] { background: var(--accent); border-color: var(--accent); }
+
+/* =========================================================
+   Several decades side by side on one page
+   ========================================================= */
+.panel--decades { background: var(--ink); }
+.decades { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.dcol {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 2.5vh;
+  padding: 14vh 2.6vw 9vh;
+}
+.dcol--ink    { background: var(--ink); }
+.dcol--paper  { background: var(--paper); color: var(--ink); }
+.dcol--accent { background: var(--accent); }
+.dcol .decade { position: static; font-size: min(21vh, 9.5vw); line-height: .85; }
+.dcol--paper .decade { -webkit-text-stroke-color: var(--ink); }
+.dcol--accent .decade { -webkit-text-stroke-color: #fff; }
+.dcol .box { position: relative; inset: auto; max-width: 30rem; }
+.dcol--accent .box { border-left-color: #fff; }
+.dcol--accent .kicker { color: #fff; }
+.panel--decades:not(:has(.dcol:nth-child(3))) .dcol .decade { font-size: min(30vh, 14vw); }
+.panel > .decades__title { z-index: 3; }
+.decades__title {
+  position: absolute; left: 2.6vw; top: 5vh; z-index: 2;
+  font: 400 clamp(2rem, 7vh, 4.4rem)/.9 var(--display); color: #fff; mix-blend-mode: difference;
+}
+.decades__title em { font-style: normal; }
+
+@media (max-width: 760px) {
+  .vdots { right: 3vw; }
+  .vhint { bottom: 2.5vh; font-size: .68rem; }
+  /* columns stack; the page scrolls down */
+  .panel--decades { overflow-y: auto; }
+  .decades { position: relative; inset: auto; grid-auto-flow: row; }
+  .dcol { min-height: 80vh; padding: 12vh 6vw 6vh; justify-content: center; }
+  .dcol .decade { font-size: 26vw !important; }
+  .dcol .box { left: auto; right: auto; bottom: auto; }
+  .decades__title { position: sticky; top: 0; padding: 4vh 6vw 2vh; left: 0; display: block; mix-blend-mode: normal; background: var(--ink); }
 }

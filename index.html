@@ -22,7 +22,7 @@
 
   <main class="track" id="track">
 
-    <!-- HERO -->
+    <!-- 01 — Hero -->
     <section class="panel panel--split panel--ink" aria-label="Bobbi Koz Paley">
       <div class="half bg" style="background-image:url('assets/img/bobbi-studio.jpg'); background-position: 50% 20%"></div>
       <h1 class="mega reveal">BOBBI<br>KOZ<br><em>PALEY</em></h1>
@@ -33,7 +33,7 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- 02 — About -->
     <section class="panel" aria-label="About">
       <div class="bg bg--soft" style="background-image:url('assets/img/brooklyn-street.jpg')"></div>
       <h2 class="mega reveal">EARLY.<br>EVERY<br><em>TIME.</em></h2>
@@ -44,39 +44,38 @@
       </div>
     </section>
 
-    <!-- TIMELINE OPENER -->
-    <section class="panel panel--accent" aria-label="Cultural shifts and action">
-      <h2 class="mega mega--xl reveal">CULTURAL<br>SHIFTS<br><em>&amp; ACTION</em></h2>
-      <p class="aside reveal">Six decades of getting there first →</p>
-    </section>
-
-    <section class="panel panel--ink" aria-label="1960s">
-      <div class="decade reveal">1960s</div>
-      <div class="box box--tr reveal">
-        <p class="kicker">Art</p>
-        <h3>Kozmopolitan Gallery</h3>
-        <p>Founded Kozmopolitan Gallery and worked with prominent European galleries to bring artists to the US as the New York art scene was erupting.</p>
+    <!-- 03 — Cultural shifts: 1960s–1980s on one page -->
+    <section class="panel panel--decades" aria-label="Cultural shifts and action: 1960s to 1980s">
+      <h2 class="decades__title reveal">CULTURAL SHIFTS <em>&amp; ACTION</em></h2>
+      <div class="decades reveal">
+        <div class="dcol dcol--ink">
+          <div class="decade reveal">1960s</div>
+          <div class="box reveal">
+            <p class="kicker">Art</p>
+            <h3>Kozmopolitan Gallery</h3>
+            <p>Founded Kozmopolitan Gallery and worked with prominent European galleries to bring artists to the US as the New York art scene was erupting.</p>
+          </div>
+        </div>
+        <div class="dcol dcol--paper">
+          <div class="decade reveal">1970s</div>
+          <div class="box box--light reveal">
+            <p class="kicker">SoHo</p>
+            <h3>142 Greene Street</h3>
+            <p>Purchased 142 Greene Street in SoHo for Kozmopolitan Gallery when the neighborhood was gritty and undeveloped.</p>
+          </div>
+        </div>
+        <div class="dcol dcol--ink">
+          <div class="decade reveal">1980s</div>
+          <div class="box reveal">
+            <p class="kicker">Real Estate</p>
+            <h3>Realty Advisory Services</h3>
+            <p>Co-founded the Realty Advisory Services Real Estate Fund to buy value-add property for the creative community. Investors included Lazard Partners, Walter Wriston, Equitable, TIAA and a number of family offices.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="panel panel--paper" aria-label="1970s">
-      <div class="decade reveal">1970s</div>
-      <div class="box box--tr box--light reveal">
-        <p class="kicker">SoHo</p>
-        <h3>142 Greene Street</h3>
-        <p>Purchased 142 Greene Street in SoHo for Kozmopolitan Gallery when the neighborhood was gritty and undeveloped.</p>
-      </div>
-    </section>
-
-    <section class="panel panel--ink" aria-label="1980s">
-      <div class="decade reveal">1980s</div>
-      <div class="box box--tr reveal">
-        <p class="kicker">Real Estate</p>
-        <h3>Realty Advisory Services</h3>
-        <p>Co-founded the Realty Advisory Services Real Estate Fund to buy value-add property for the creative community. Investors included Lazard Partners, Walter Wriston, Equitable, TIAA and a number of family offices.</p>
-      </div>
-    </section>
-
+    <!-- 04 — 1990s Art Assets + POPS! -->
     <section class="panel panel--paper" aria-label="1990s">
       <div class="decade reveal">1990s</div>
       <button class="pops-tile tile reveal" data-pops="pops" aria-label="Open POPS! — public art by Art Assets">
@@ -90,36 +89,94 @@
       </div>
     </section>
 
-    <section class="panel" aria-label="2000s">
-      <div class="bg" style="background-image:url('assets/img/brooklyn-street.jpg')"></div>
-      <div class="decade decade--light reveal">2000s</div>
-      <div class="box box--tr reveal">
-        <p class="kicker">Brooklyn</p>
-        <h3>Nine buildings</h3>
-        <p>Redeveloped nine buildings in downtown Brooklyn as the borough became a brand, monetizing a once-neglected block by creating community, destination and buzz.</p>
-        <button class="btn" data-goto="atlantic">See Atlantic Gardens →</button>
+    <!-- 05 — 2000s ↓ Atlantic Gardens (scrolls down) -->
+    <section class="panel panel--stack" aria-label="2000s and Atlantic Gardens">
+      <div class="vstack">
+        <section class="panel" aria-label="2000s">
+          <div class="bg" style="background-image:url('assets/img/brooklyn-street.jpg')"></div>
+          <div class="decade decade--light reveal">2000s</div>
+          <div class="box box--tr reveal">
+            <p class="kicker">Brooklyn</p>
+            <h3>Nine buildings</h3>
+            <p>Redeveloped nine buildings in downtown Brooklyn as the borough became a brand, monetizing a once-neglected block by creating community, destination and buzz.</p>
+            <button class="btn" data-goto="atlantic">See Atlantic Gardens ↓</button>
+          </div>
+          <p class="vhint">Atlantic Gardens · scroll down ↓</p>
+        </section>
+        <section class="panel" id="atlantic" aria-label="Atlantic Gardens">
+          <div class="bg" style="background-image:url('assets/img/pop.jpg')"></div>
+          <h2 class="mega mega--top mega--md reveal">ATLANTIC<br><em>GARDENS</em></h2>
+          <p class="aside aside--light reveal">Case study · Downtown Brooklyn</p>
+        </section>
+        <section class="panel" aria-label="Before">
+          <div class="bg" style="background-image:url('assets/img/before.jpg')"></div>
+          <div class="stamp reveal">BEFORE</div>
+          <div class="box box--tr reveal">
+            <p class="kicker">The Transformation</p>
+            <h3>Creating community and opportunity</h3>
+            <p>Near Atlantic Terminal and the Barclays Center, at the intersection of ten Brooklyn neighborhoods, Atlantic Gardens had suffered decades of decline.</p>
+            <button class="btn" data-open="atlantic">Read the story ＋</button>
+          </div>
+        </section>
+        <section class="panel" aria-label="After">
+          <div class="bg" style="background-image:url('assets/img/brooklyn-street.jpg')"></div>
+          <div class="stamp reveal">AFTER</div>
+          <div class="box box--tr reveal">
+            <p>A thriving retail community and a regenerated micro-neighborhood — setting a high bar for other developers.</p>
+          </div>
+        </section>
+        <section class="panel" aria-label="Destination">
+          <div class="bg" style="background-image:url('assets/img/familia.jpg')"></div>
+          <div class="stamp reveal">DESTINATION</div>
+          <div class="box box--tr reveal">
+            <p class="kicker">We Are Familia</p>
+            <h3>Into the fabric of Downtown Brooklyn</h3>
+            <p>A local artists' collective turned a former Domino's Pizza shop into a vibrant gallery and event space.</p>
+            <button class="btn" data-open="familia">Read more ＋</button>
+          </div>
+        </section>
+        <section class="panel" aria-label="Community, destination, buzz">
+          <div class="bg" style="background-image:url('assets/img/artist.jpg')"></div>
+          <h2 class="mega reveal">COMMUNITY.<br>DESTINATION.<br><em>BUZZ.</em></h2>
+        </section>
       </div>
     </section>
 
-    <section class="panel panel--ink" aria-label="2010s">
-      <div class="decade reveal">2010s</div>
-      <div class="box box--tr reveal">
-        <p class="kicker">Cannabis</p>
-        <h3>An ecosystem</h3>
-        <p>Created an ecosystem of cannabis investments — anticipating the cultural, economic and technological transformation of the industry.</p>
+    <!-- 06 — 2010s + 2020 -->
+    <section class="panel panel--decades" aria-label="2010s and 2020">
+      <div class="decades reveal">
+        <div class="dcol dcol--ink">
+          <div class="decade reveal">2010s</div>
+          <div class="box reveal">
+            <p class="kicker">Cannabis</p>
+            <h3>An ecosystem</h3>
+            <p>Created an ecosystem of cannabis investments — anticipating the cultural, economic and technological transformation of the industry.</p>
+          </div>
+        </div>
+        <div class="dcol dcol--accent">
+          <div class="decade reveal">2020</div>
+          <div class="box reveal">
+            <p class="kicker">Wellness</p>
+            <h3>Balco Partners emerges</h3>
+            <p>A cannabis company on purpose: next-generation products by women, for women — who comprise 85% of global buying power.</p>
+            <button class="btn" data-open="balco">About Balco ＋</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="panel panel--accent" aria-label="2020">
-      <div class="decade decade--light reveal">2020</div>
-      <div class="box box--tr reveal">
-        <p class="kicker">Wellness</p>
-        <h3>Balco Partners emerges</h3>
-        <p>A cannabis company on purpose: next-generation products by women, for women — who comprise 85% of global buying power.</p>
-        <button class="btn" data-open="balco">About Balco ＋</button>
+    <!-- 07 — Women & capital -->
+    <section class="panel panel--accent" aria-label="Women and capital">
+      <h2 class="mega mega--top mega--sm reveal">BY WOMEN.<br>FOR WOMEN.</h2>
+      <div class="stats reveal">
+        <div><b>$20T</b><span>Women control over $20 trillion in worldwide spending<sup>1</sup></span></div>
+        <div><b>60%</b><span>of all personal wealth in the U.S.<sup>2</sup></span></div>
+        <div><b>40%</b><span>of U.S. working women now out-earn their husbands<sup>3</sup></span></div>
       </div>
+      <p class="sources">1 Muhtar Kent, Chairman &amp; CEO, The Coca-Cola Company, Oct 2010 · 2 Federal Reserve, MassMutual Financial Group, BusinessWeek, Gallup · 3 U.S. Bureau of Labor Statistics</p>
     </section>
 
+    <!-- 08 — Now: Baltimore + Honeysuckle -->
     <section class="panel panel--paper" aria-label="Baltimore">
       <div class="decade reveal">NOW</div>
       <button class="press-tile tile reveal" data-pops="press" aria-label="Open the Honeysuckle Magazine feature: Ecosystem Thinking">
@@ -135,95 +192,44 @@
       </div>
     </section>
 
-    <!-- ATLANTIC GARDENS -->
-    <section class="panel" id="atlantic" aria-label="Atlantic Gardens">
-      <div class="bg" style="background-image:url('assets/img/pop.jpg')"></div>
-      <h2 class="mega mega--top mega--md reveal">ATLANTIC<br><em>GARDENS</em></h2>
-      <p class="aside aside--light reveal">Case study · Downtown Brooklyn</p>
-    </section>
-
-    <section class="panel" aria-label="Before">
-      <div class="bg" style="background-image:url('assets/img/before.jpg')"></div>
-      <div class="stamp reveal">BEFORE</div>
-      <div class="box box--tr reveal">
-        <p class="kicker">The Transformation</p>
-        <h3>Creating community and opportunity</h3>
-        <p>Near Atlantic Terminal and the Barclays Center, at the intersection of ten Brooklyn neighborhoods, Atlantic Gardens had suffered decades of decline.</p>
-        <button class="btn" data-open="atlantic">Read the story ＋</button>
+    <!-- 09 — Boards ↓ co-founder ↓ speaking (scrolls down) -->
+    <section class="panel panel--stack" aria-label="Boards, co-founder and speaking">
+      <div class="vstack">
+        <section class="panel panel--ink" aria-label="Board experience">
+          <h2 class="mega reveal">FORTY<br>YEARS OF<br><em>BOARDS</em></h2>
+          <div class="box box--br reveal">
+            <p class="kicker">Current boards</p>
+            <ul>
+              <li>ArcView / WIN — Chair</li>
+              <li>Municipal Art Society — Board of Directors, 2016–present</li>
+              <li>New York Hall of Science — President's Council, 2018–present</li>
+              <li>Floating Tower — Board of Directors, 2013–present</li>
+            </ul>
+            <button class="btn" data-open="boards">All boards ＋</button>
+          </div>
+          <p class="vhint">Co-founder · On stage · scroll down ↓</p>
+        </section>
+        <section class="panel panel--paper" aria-label="Co-founder">
+          <h2 class="mega mega--xl reveal">SPOTS<br>A NEED.<br><em>BUILDS IT.</em></h2>
+          <div class="box box--br box--light reveal">
+            <p class="kicker">Co-founder</p>
+            <p>Harvard Taubman Center Advisory Board <b>1989</b> · Women's Leadership Board <b>1993</b> · Real Estate Academic Initiative <b>2003</b> · ULI Women's Leadership Initiative <b>2010</b> · ArcView Women's Investment Network, Chair <b>2018</b></p>
+          </div>
+        </section>
+        <section class="panel panel--ink" aria-label="Speaking and education">
+          <h2 class="mega reveal">ON<br><em>STAGE</em></h2>
+          <div class="box box--br reveal">
+            <p class="kicker">Speaking engagements</p>
+            <p>Cannabis Industry Conference · ArcView · ICBC · IC3 · Columbia Business School · Harvard University · Princeton University · Urban Land Institute NY / USA / Global</p>
+            <p class="kicker kicker--gap">Education</p>
+            <p>Boston University, B.S. Social Psychology &amp; Fine Arts<br>Real Estate Advanced Courses, Columbia &amp; Harvard</p>
+            <button class="btn" data-open="speaking">Talks &amp; awards ＋</button>
+          </div>
+        </section>
       </div>
     </section>
 
-    <section class="panel" aria-label="After">
-      <div class="bg" style="background-image:url('assets/img/brooklyn-street.jpg')"></div>
-      <div class="stamp reveal">AFTER</div>
-      <div class="box box--tr reveal">
-        <p>A thriving retail community and a regenerated micro-neighborhood — setting a high bar for other developers.</p>
-      </div>
-    </section>
-
-    <section class="panel" aria-label="Destination">
-      <div class="bg" style="background-image:url('assets/img/familia.jpg')"></div>
-      <div class="stamp reveal">DESTINATION</div>
-      <div class="box box--tr reveal">
-        <p class="kicker">We Are Familia</p>
-        <h3>Into the fabric of Downtown Brooklyn</h3>
-        <p>A local artists' collective turned a former Domino's Pizza shop into a vibrant gallery and event space.</p>
-        <button class="btn" data-open="familia">Read more ＋</button>
-      </div>
-    </section>
-
-    <section class="panel" aria-label="Community, destination, buzz">
-      <div class="bg" style="background-image:url('assets/img/artist.jpg')"></div>
-      <h2 class="mega reveal">COMMUNITY.<br>DESTINATION.<br><em>BUZZ.</em></h2>
-    </section>
-
-    <!-- WOMEN -->
-    <section class="panel panel--accent" aria-label="Women and capital">
-      <h2 class="mega mega--top mega--sm reveal">BY WOMEN.<br>FOR WOMEN.</h2>
-      <div class="stats reveal">
-        <div><b>$20T</b><span>Women control over $20 trillion in worldwide spending<sup>1</sup></span></div>
-        <div><b>60%</b><span>of all personal wealth in the U.S.<sup>2</sup></span></div>
-        <div><b>40%</b><span>of U.S. working women now out-earn their husbands<sup>3</sup></span></div>
-      </div>
-      <p class="sources">1 Muhtar Kent, Chairman &amp; CEO, The Coca-Cola Company, Oct 2010 · 2 Federal Reserve, MassMutual Financial Group, BusinessWeek, Gallup · 3 U.S. Bureau of Labor Statistics</p>
-    </section>
-
-    <!-- BOARDS -->
-    <section class="panel panel--ink" aria-label="Board experience">
-      <h2 class="mega reveal">FORTY<br>YEARS OF<br><em>BOARDS</em></h2>
-      <div class="box box--br reveal">
-        <p class="kicker">Current boards</p>
-        <ul>
-          <li>ArcView / WIN — Chair</li>
-          <li>Municipal Art Society — Board of Directors, 2016–present</li>
-          <li>New York Hall of Science — President's Council, 2018–present</li>
-          <li>Floating Tower — Board of Directors, 2013–present</li>
-        </ul>
-        <button class="btn" data-open="boards">All boards ＋</button>
-      </div>
-    </section>
-
-    <section class="panel panel--paper" aria-label="Co-founder">
-      <h2 class="mega mega--xl reveal">SPOTS<br>A NEED.<br><em>BUILDS IT.</em></h2>
-      <div class="box box--br box--light reveal">
-        <p class="kicker">Co-founder</p>
-        <p>Harvard Taubman Center Advisory Board <b>1989</b> · Women's Leadership Board <b>1993</b> · Real Estate Academic Initiative <b>2003</b> · ULI Women's Leadership Initiative <b>2010</b> · ArcView Women's Investment Network, Chair <b>2018</b></p>
-      </div>
-    </section>
-
-    <!-- SPEAKING -->
-    <section class="panel panel--ink" aria-label="Speaking and education">
-      <h2 class="mega reveal">ON<br><em>STAGE</em></h2>
-      <div class="box box--br reveal">
-        <p class="kicker">Speaking engagements</p>
-        <p>Cannabis Industry Conference · ArcView · ICBC · IC3 · Columbia Business School · Harvard University · Princeton University · Urban Land Institute NY / USA / Global</p>
-        <p class="kicker kicker--gap">Education</p>
-        <p>Boston University, B.S. Social Psychology &amp; Fine Arts<br>Real Estate Advanced Courses, Columbia &amp; Harvard</p>
-        <button class="btn" data-open="speaking">Talks &amp; awards ＋</button>
-      </div>
-    </section>
-
-    <!-- DOWNLOAD -->
+    <!-- 10 — Download -->
     <section class="panel panel--split panel--ink" aria-label="Download CV">
       <div class="half bg" style="background-image:url('assets/img/bobbi-gala.jpg'); background-position: 62% top"></div>
       <h2 class="mega reveal">THE<br><em>FULL CV</em></h2>
